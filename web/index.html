@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>iPhone Importer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>iPhone Importer</h1>
+    <p class="muted">Copies photos and videos from your iPhone to this PC. Nothing on the phone is changed, moved or deleted.</p>
+    <p id="demo" class="note warn" hidden>Demo mode: this is a fake phone with made-up files.</p>
+  </header>
+
+  <ol class="steps" aria-label="Steps">
+    <li data-step="choose">Choose</li>
+    <li data-step="preview">Preview</li>
+    <li data-step="progress">Copy</li>
+    <li data-step="result">Result</li>
+  </ol>
+
+  <section id="phone" class="card phone" aria-labelledby="phone-title">
+    <span class="dot" aria-hidden="true"></span>
+    <div role="status">
+      <h2 id="phone-title">Looking for your iPhone</h2>
+      <p id="phone-help">This can take a few seconds.</p>
+      <p id="phone-message" class="muted small"></p>
+    </div>
+    <button type="button" id="phone-retry" class="secondary">Check again</button>
+  </section>
+
+  <p id="notice" class="note warn" role="alert" hidden></p>
+
+  <section id="view-choose" class="card" aria-labelledby="choose-title" hidden>
+    <h2 id="choose-title" tabindex="-1">Which days?</h2>
+    <form id="choose-form" novalidate>
+      <div class="row">
+        <label>Start date (IST)<input type="date" id="start" required></label>
+        <label>End date (IST)<input type="date" id="end" required></label>
+      </div>
+      <p class="muted small">Both days are included, in Indian Standard Time.</p>
+      <label>Destination folder on this PC
+        <input type="text" id="dest" required spellcheck="false" autocomplete="off">
+      </label>
+      <button type="button" id="browse" class="secondary" hidden>Browse…</button>
+      <p id="choose-onedrive" class="note warn" hidden></p>
+      <p id="choose-error" class="note bad" role="alert" hidden></p>
+      <button type="submit" id="scan-btn">Check what's there</button>
+      <p id="scan-why" class="muted small" hidden></p>
+    </form>
+  </section>
+
+  <section id="view-preview" class="card" aria-labelledby="preview-title" hidden>
+    <h2 id="preview-title" tabindex="-1">Found on your iPhone</h2>
+    <p id="preview-range" class="muted"></p>
+    <dl class="stats">
+      <div><dt>Files</dt><dd id="pv-files"></dd></div>
+      <div><dt>Size</dt><dd id="pv-bytes"></dd></div>
+      <div><dt>Free on PC</dt><dd id="pv-free"></dd></div>
+    </dl>
+    <div id="pv-charts">
+      <h3>By day</h3>
+      <p class="muted small">Per-day figures are approximate: they use the phone's listing dates converted to IST. The final sorting uses the date inside each file.</p>
+      <ul id="pv-days" class="bars"></ul>
+      <h3>By type</h3>
+      <ul id="pv-types" class="bars"></ul>
+    </div>
+    <label>Destination folder on this PC
+      <input type="text" id="dest2" spellcheck="false" autocomplete="off">
+    </label>
+    <button type="button" id="browse2" class="secondary" hidden>Browse…</button>
+    <p id="preview-onedrive" class="note warn" hidden></p>
+    <p id="preview-space" class="note" hidden></p>
+    <p id="preview-error" class="note bad" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="copy-btn">Copy to this PC</button>
+      <button type="button" class="secondary restart">Change dates</button>
+    </div>
+    <p id="copy-why" class="note bad" hidden></p>
+  </section>
+
+  <section id="view-progress" class="card" aria-labelledby="progress-title" hidden>
+    <h2 id="progress-title" tabindex="-1">Working</h2>
+    <p id="pr-phase" class="phase"></p>
+    <progress id="pr-bar" max="1" aria-labelledby="progress-title"></progress>
+    <dl class="stats">
+      <div><dt>Files</dt><dd id="pr-files"></dd></div>
+      <div><dt>Data</dt><dd id="pr-bytes"></dd></div>
+      <div><dt>Speed</dt><dd id="pr-speed"></dd></div>
+      <div><dt>Time left</dt><dd id="pr-eta"></dd></div>
+    </dl>
+    <p id="pr-message" class="muted small"></p>
+    <p id="pr-connection" class="note warn" role="alert" hidden></p>
+    <p class="muted small">Keep the iPhone plugged in and unlocked. Files are only copied; the phone is not changed. You can reload this page without stopping the job.</p>
+    <button type="button" id="cancel-btn" class="secondary">Cancel</button>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+  </section>
+
+  <section id="view-result" class="card" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1">Finished</h2>
+    <p id="rs-message"></p>
+    <p id="rs-dest" class="path muted"></p>
+    <dl id="rs-counts" class="counts">
+      <div><dt>Camera</dt><dd id="rs-camera"></dd><dd class="muted small">In the main folder, with their Live Photo and edit files.</dd></div>
+      <div><dt>Please check</dt><dd id="rs-check"></dd><dd class="muted small">No camera data, such as WhatsApp videos. They may be yours or received from someone.</dd></div>
+      <div><dt>Screenshots</dt><dd id="rs-shots"></dd><dd class="muted small">In the "Screenshots" folder.</dd></div>
+      <div><dt>Outside date range</dt><dd id="rs-outside"></dd><dd class="muted small">Copied, but dated outside your days. In "Outside date range".</dd></div>
+    </dl>
+    <p class="muted small">Nothing on the phone was changed, moved or deleted.</p>
+    <div class="actions">
+      <button type="button" id="open-btn">Open folder</button>
+      <button type="button" id="retry-btn" class="secondary">Try the copy again</button>
+      <button type="button" class="secondary restart">Start over</button>
+    </div>
+    <p id="rs-error" class="note bad" role="alert" hidden></p>
+  </section>
+
+  <section id="failures" class="card" aria-labelledby="failures-title" hidden>
+    <h2 id="failures-title"></h2>
+    <ul id="failures-list" class="failures"></ul>
+  </section>
+
+  <noscript><p class="note bad">This page needs JavaScript.</p></noscript>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
